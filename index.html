@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEJUSPP – Centro de Estudos em Justiça Social e Políticas Públicas</title>
+<meta name="description" content="Centro de Estudos em Justiça Social e Políticas Públicas, grupo de pesquisa certificado pelo CNPq e vinculado ao PPGSP/IUPERJ-UCAM.">
+<meta property="og:title" content="CEJUSPP – Centro de Estudos em Justiça Social e Políticas Públicas">
+<meta property="og:description" content="Grupo de pesquisa certificado pelo CNPq, vinculado ao PPGSP/IUPERJ-UCAM.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #101a33;
+    --navy-2:  #1c2f5f;
+    --blue:    #2b4a8f;
+    --crimson: #a93434;
+    --gold:    #d9a066;
+    --bg:      #f8fafc;
+    --surface: #ffffff;
+    --text:    #111827;
+    --muted:   #64748b;
+    --line:    rgba(15,23,42,.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .9rem 3rem;
+    background: rgba(16,26,51,.90);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    backdrop-filter: blur(18px);
+  }
+  .nav-brand { display: flex; align-items: center; gap: .85rem; text-decoration: none; }
+  .nav-logo { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255,255,255,.9); flex-shrink: 0; background: #fff; }
+  .nav-logo img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+  .nav-wordmark { font-family: 'Sora', sans-serif; font-weight: 700; font-size: .95rem; color: #fff; line-height: 1.2; }
+  .nav-wordmark span { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: .62rem; letter-spacing: .06em; color: rgba(255,255,255,.5); text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: .2rem; list-style: none; flex-wrap: nowrap; }
+  .nav-links a { font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 600; letter-spacing: .02em; color: rgba(255,255,255,.65); text-decoration: none; padding: .5rem .65rem; border-radius: 8px; transition: color .2s, background .2s; white-space: nowrap; }
+  .nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .nav-links a.nav-action { background: var(--crimson); color: #fff; opacity: 1; padding: .5rem .9rem; border-radius: 999px; flex-shrink: 0; white-space: nowrap; }
+  .nav-links a.nav-action:hover { background: var(--gold); color: var(--navy); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: .4rem; }
+  .nav-toggle svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; }
+  .mobile-menu { display: none; position: fixed; top: 62px; left: 0; right: 0; z-index: 99; background: rgba(16,26,51,.97); border-bottom: 1px solid rgba(255,255,255,.1); padding: 1.5rem; flex-direction: column; gap: .4rem; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 600; color: rgba(255,255,255,.75); text-decoration: none; padding: .75rem 1rem; border-radius: 10px; transition: background .2s, color .2s; }
+  .mobile-menu a:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+  /* ─── LANGUAGE SWITCHER + GOOGLE TRANSLATE ─── */
+  .nav-lang-switcher {
+    display: flex; align-items: center; gap: .35rem;
+    margin-left: .5rem; flex-shrink: 0;
+  }
+
+  /* Flag buttons (BR + decorative EN/ES/FR) */
+  .nav-lang-btn {
+    width: 26px; height: 26px;
+    border-radius: 50%; overflow: hidden;
+    border: 1.5px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.06);
+    padding: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+    flex-shrink: 0;
+  }
+  .nav-lang-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nav-lang-btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.4); }
+  .nav-lang-btn.active {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(217,160,102,.25);
+  }
+  .nav-lang-decorative {
+    display: flex; align-items: center; gap: 3px;
+    pointer-events: none; flex-shrink: 0;
+  }
+  .nav-lang-decorative img {
+    width: 18px; height: 18px;
+    border-radius: 50%; object-fit: cover;
+    border: 1px solid rgba(255,255,255,.18);
+  }
+
+  /* Google Translate — circular globe button, exactly as v28 */
+  .nav-translate {
+    flex-shrink: 0;
+    margin-left: .2rem;
+    display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px;
+    position: relative;
+  }
+  .nav-translate::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 50%;
+    transition: background .2s, border-color .2s;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .nav-translate:hover::before {
+    background: rgba(255,255,255,.16);
+    border-color: rgba(255,255,255,.32);
+  }
+  .nav-translate::after {
+    content: '';
+    position: absolute;
+    width: 17px; height: 17px;
+    border: 1.6px solid #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .nav-translate .nav-translate-meridian {
+    position: absolute;
+    width: 17px; height: 17px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .nav-translate .nav-translate-meridian::before,
+  .nav-translate .nav-translate-meridian::after {
+    content: '';
+    position: absolute; inset: 0;
+    border: 1.6px solid #fff;
+    border-radius: 50%;
+  }
+  .nav-translate .nav-translate-meridian::before { transform: scaleX(.45); }
+  .nav-translate .nav-translate-meridian::after  { transform: scaleY(.45); }
+
+  /* Google's widget fills the globe button invisibly */
+  .nav-translate #google_translate_element {
+    position: absolute; inset: 0;
+    overflow: hidden; border-radius: 50%;
+    z-index: 3;
+  }
+  .nav-translate .goog-te-gadget { font-size: 0 !important; }
+  .nav-translate .goog-te-gadget-simple {
+    position: absolute; inset: 0;
+    width: 100% !important; height: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important; margin: 0 !important;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 3;
+  }
+  .nav-translate .goog-te-gadget-simple .goog-te-menu-value,
+  .nav-translate .goog-te-gadget-simple .goog-te-menu-value span,
+  .nav-translate .goog-te-gadget-icon,
+  .nav-translate .goog-te-gadget-simple img {
+    display: none !important;
+  }
+
+  /* Prevent Google's translation banner from pushing the page down */
+  body { top: 0 !important; position: static !important; }
+  .goog-te-banner-frame.skiptranslate { display: none !important; }
+  .goog-tooltip, .goog-tooltip:hover { display: none !important; }
+  .goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+  @media (max-width: 900px) { .nav-lang-decorative { display: none; } }
+  @media (max-width: 960px) {
+    .nav-lang-switcher { gap: .3rem; margin-left: .35rem; }
+    .nav-lang-btn { width: 24px; height: 24px; }
+    .nav-translate { width: 34px; height: 34px; }
+    .nav-translate::after,
+    .nav-translate .nav-translate-meridian,
+    .nav-translate .nav-translate-meridian::before,
+    .nav-translate .nav-translate-meridian::after { width: 15px; height: 15px; }
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 80% 10%, rgba(169,52,52,.22) 0%, transparent 38%),
+      radial-gradient(ellipse at 10% 90%, rgba(43,74,143,.32) 0%, transparent 40%),
+      linear-gradient(135deg, #0b1428 0%, #101a33 45%, #1c2f5f 100%);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 3rem 5rem;
+    position: relative; overflow: hidden;
+  }
+
+  /* decorative background image */
+  .hero-bg-img {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: url('https://i.ibb.co/p6S2fRBS/f23b567e-2bb5-4655-ab7d-65bb0cb75d7b.png');
+    background-size: cover; background-position: center;
+    opacity: .07; mix-blend-mode: luminosity;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: 0;
+    background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 64px 64px; pointer-events: none;
+  }
+
+  .hero-left { position: relative; z-index: 1; padding-right: 4rem; animation: fadeUp .6s ease both .1s; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.6rem; }
+  .hero-eyebrow::before { content: ''; width: 1.8rem; height: 2px; background: var(--gold); border-radius: 2px; }
+  h1.hero-title { font-family: 'Sora', sans-serif; font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 800; line-height: 1.08; color: #fff; margin-bottom: 1.6rem; animation: fadeUp .6s ease both .2s; }
+  h1.hero-title em { color: #e8927a; font-style: normal; }
+  .hero-desc { font-size: 1.02rem; line-height: 1.8; color: rgba(255,255,255,.72); max-width: 520px; margin-bottom: 2.6rem; animation: fadeUp .6s ease both .32s; }
+  .hero-ctas { display: flex; gap: .8rem; flex-wrap: wrap; animation: fadeUp .6s ease both .44s; }
+
+  .btn { font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 700; letter-spacing: .02em; padding: .9rem 1.5rem; border-radius: 999px; text-decoration: none; display: inline-block; transition: all .25s; border: 2px solid transparent; white-space: nowrap; cursor: pointer; }
+  .btn-white { background: #fff; color: var(--navy); border-color: #fff; }
+  .btn-white:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .btn-glass { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.3); }
+  .btn-glass:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.6); }
+  .btn-ghost-dark { background: transparent; color: rgba(255,255,255,.6); font-size: .76rem; border-color: transparent; }
+  .btn-ghost-dark:hover { color: #fff; }
+  .btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn-navy:hover { background: var(--blue); border-color: var(--blue); }
+  .btn-red { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+  .btn-red:hover { background: #fff; color: var(--crimson); border-color: #fff; }
+
+  .hero-right { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; animation: fadeUp .7s ease both .4s; }
+
+  /* ── Outer column wrapping logo + card ── */
+  .hero-right-col {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0; width: 100%; max-width: 420px;
+  }
+
+  /* ── Logo section ── */
+  .hero-logo-wrap {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: -1px; /* flush into card top */
+    z-index: 2;
+  }
+
+  /* Outer decorative rings — centered on logo */
+  .hero-logo-ring-1 {
+    position: absolute;
+    width: 260px; height: 260px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.1);
+    animation: spin-slow 60s linear infinite;
+    pointer-events: none;
+  }
+  .hero-logo-ring-2 {
+    position: absolute;
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.14);
+    animation: spin-slow 40s linear infinite reverse;
+    pointer-events: none;
+  }
+
+  /* Dot accents on rings */
+  .hero-logo-ring-1::before,
+  .hero-logo-ring-1::after {
+    content: ''; position: absolute; border-radius: 50%;
+  }
+  .hero-logo-ring-1::before { width: 9px; height: 9px; top: 8px; left: 50%; transform: translateX(-50%); background: var(--crimson); }
+  .hero-logo-ring-1::after  { width: 6px; height: 6px; bottom: 14px; right: 16px; background: var(--gold); }
+  .hero-logo-ring-2::before {
+    content: ''; position: absolute; border-radius: 50%;
+    width: 7px; height: 7px; top: 50%; right: -3px;
+    background: rgba(100,130,210,.9);
+  }
+
+  /* White circle for logo */
+  .hero-logo-circle {
+    width: 156px; height: 156px;
+    background: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow:
+      0 0 0 8px rgba(255,255,255,.08),
+      0 0 0 16px rgba(255,255,255,.04),
+      0 16px 48px rgba(0,0,0,.45);
+    position: relative; z-index: 1;
+    overflow: hidden;
+  }
+  .hero-logo-circle img { width: 80%; height: 80%; object-fit: contain; }
+
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  /* ── Agenda card ── */
+  .hero-panel {
+    display: block;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(22px);
+    border-radius: 28px;
+    padding: 5.2rem 2.2rem 2.2rem;
+    box-shadow: 0 24px 64px rgba(0,0,0,.32);
+    width: 100%;
+    text-align: center;
+    margin-top: -52px;
+    position: relative; z-index: 1;
+  }
+
+  .hero-panel-label {
+    display: flex; align-items: center; justify-content: center; gap: .55rem;
+    font-size: .68rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .14em; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .hero-panel-label::before { content: ''; width: 18px; height: 2px; background: var(--gold); border-radius: 2px; }
+  .hero-panel-label::after  { content: ''; width: 18px; height: 2px; background: var(--gold); border-radius: 2px; }
+
+  .hero-panel h2 {
+    display: block;
+    font-family: 'Sora', sans-serif;
+    font-size: 1.55rem; font-weight: 800; line-height: 1.25;
+    color: #fff; margin-bottom: 1rem;
+  }
+  .hero-panel p {
+    display: block;
+    font-size: .88rem; color: rgba(255,255,255,.65);
+    line-height: 1.75; margin-bottom: 1.6rem;
+  }
+
+  .hero-panel-axes { display: flex; flex-direction: column; gap: .6rem; }
+  .hero-axis {
+    display: flex; align-items: center; gap: .9rem; text-align: left;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px; padding: .75rem 1rem;
+    transition: background .25s, border-color .25s;
+  }
+  .hero-axis:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.2); }
+  .hero-axis-dot {
+    width: 30px; height: 30px; border-radius: 50%;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .hero-axis-dot svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 1.8; }
+  .hero-axis-text { font-size: .84rem; font-weight: 600; color: rgba(255,255,255,.9); }
+
+  /* Old helpers — keep hidden */
+  .hero-logo-large { display: none; }
+
+  /* ─── STAT STRIP ─── */
+  .stat-strip-wrap { padding: 0 3rem; position: relative; z-index: 5; margin-top: -3.5rem; }
+  .stat-strip { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .stat-item { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 20px 50px rgba(15,23,42,.07); padding: 1.6rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem; transition: transform .25s, box-shadow .25s; }
+  .stat-item:hover { transform: translateY(-3px); box-shadow: 0 28px 60px rgba(15,23,42,.1); }
+  .stat-icon-wrap { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--navy), var(--blue)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .stat-icon-wrap svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.8; }
+  .stat-label-main { font-family: 'Sora', sans-serif; font-size: .95rem; font-weight: 700; color: var(--navy); line-height: 1.3; display: block; margin-bottom: .2rem; }
+  .stat-label-sub { font-family: 'Inter', sans-serif; font-size: .75rem; font-weight: 500; color: var(--muted); line-height: 1.4; }
+
+  /* ─── SECTION COMMONS ─── */
+  .section-inner { max-width: 1180px; margin: 0 auto; }
+  .section-header { margin-bottom: 2rem; }
+  .section-tag { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--crimson); margin-bottom: .6rem; }
+  .section-tag.light { color: rgba(255,255,255,.5); }
+  h2.section-title { font-family: 'Sora', sans-serif; font-size: clamp(1.7rem, 2.8vw, 2.4rem); font-weight: 800; color: var(--navy); line-height: 1.15; }
+  h2.section-title.light { color: #fff; }
+  .subsection-title { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--crimson); margin-bottom: 1.4rem; }
+
+  /* ─── SOBRE ─── */
+  .sobre { padding: 5rem 3rem; }
+  .sobre-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 5rem; align-items: start; }
+  .sobre-sidebar { position: sticky; top: 8rem; }
+  .sobre-quote { font-family: 'Sora', sans-serif; font-size: 1.2rem; font-weight: 600; line-height: 1.6; color: var(--navy); border-left: 4px solid var(--crimson); padding-left: 1.4rem; margin-top: 2rem; }
+  .sobre-body p { font-size: 1.02rem; line-height: 1.85; color: #374151; margin-bottom: 1.3rem; }
+  .sobre-body strong { color: var(--navy); font-weight: 700; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+  .tag { font-size: .72rem; font-weight: 600; padding: .4rem .9rem; border-radius: 999px; background: rgba(16,26,51,.07); color: var(--navy); border: 1.5px solid rgba(16,26,51,.12); transition: background .2s, color .2s; }
+  .tag:hover { background: var(--navy); color: #fff; }
+
+  /* ─── EIXOS ─── */
+  .eixos { padding: 5rem 3rem; background: radial-gradient(ellipse at 10% 20%, rgba(217,160,102,.12) 0%, transparent 30%), radial-gradient(ellipse at 90% 80%, rgba(43,74,143,.2) 0%, transparent 35%), linear-gradient(135deg, #0b1428 0%, #101a33 55%, #1a2d60 100%); }
+  .eixos-lead { font-size: 1.05rem; line-height: 1.8; color: rgba(255,255,255,.65); max-width: 580px; margin-bottom: 3.5rem; }
+  .eixos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .eixo-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 2.4rem 2rem; backdrop-filter: blur(10px); transition: background .3s, transform .3s, border-color .3s; }
+  .eixo-card:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.22); transform: translateY(-5px); }
+  .eixo-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; margin-bottom: 1.4rem; }
+  .eixo-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.6; }
+  .eixo-name { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: .9rem; }
+  .eixo-desc { font-size: .92rem; line-height: 1.75; color: rgba(255,255,255,.6); }
+
+  /* ─── LINHAS ─── */
+  .linhas { padding: 5rem 3rem; background: var(--bg); }
+  .linhas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .linha-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 2.6rem 2.2rem; box-shadow: 0 8px 30px rgba(15,23,42,.04); transition: transform .3s, box-shadow .3s, border-color .3s; position: relative; overflow: hidden; }
+  .linha-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--navy), var(--blue)); border-radius: 24px 24px 0 0; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+  .linha-card:hover::before { transform: scaleX(1); }
+  .linha-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(15,23,42,.1); border-color: rgba(43,74,143,.2); }
+  .linha-num { font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--crimson); margin-bottom: 1.2rem; }
+  .linha-icon { width: 48px; height: 48px; background: linear-gradient(135deg, var(--navy), var(--blue)); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.4rem; }
+  .linha-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.6; }
+  .linha-name { font-family: 'Sora', sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.35; color: var(--navy); margin-bottom: .9rem; }
+  .linha-desc { font-size: .9rem; line-height: 1.75; color: var(--muted); margin-bottom: 1.6rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+  .linha-label { font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
+  .linha-members { list-style: none; }
+  .linha-members li { font-size: .88rem; color: #374151; padding: .35rem 0; display: flex; align-items: center; gap: .65rem; border-bottom: 1px solid var(--line); }
+  .linha-members li:last-child { border-bottom: none; }
+  .linha-members li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); flex-shrink: 0; }
+
+  /* ─── PESQUISADORES ─── */
+  .pesquisadores { padding: 5rem 3rem; background: var(--bg); }
+  .researchers-block { margin-bottom: 2.5rem; }
+
+  .researchers-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem;
+  }
+  .researchers-grid.faculty {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* ── Photo card — circular portrait design ── */
+  .researcher-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1.4rem 1.4rem;
+    box-shadow: 0 4px 20px rgba(15,23,42,.05);
+    transition: transform .28s, box-shadow .28s, border-color .28s;
+  }
+  .researcher-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(15,23,42,.1);
+    border-color: rgba(43,74,143,.2);
+  }
+
+  /* Circular photo */
+  .researcher-photo {
+    width: 110px; height: 110px;
+    border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--line);
+    padding: 4px; /* leaves a visible gradient ring around every photo */
+  }
+  .researcher-photo.red  { background: linear-gradient(135deg, #a93434, #c0452a); }
+  .researcher-photo.gold { background: linear-gradient(135deg, #8a5a1a, #c48230); }
+
+  .researcher-photo img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover; object-position: center center;
+    transition: transform .4s ease;
+  }
+  .researcher-card:hover .researcher-photo img { transform: scale(1.05); }
+
+  .researcher-monogram {
+    font-family: 'Sora', sans-serif;
+    font-size: 2.6rem; font-weight: 800; color: rgba(255,255,255,.4);
+    user-select: none;
+  }
+
+  /* Text body — centered */
+  .researcher-body {
+    display: flex; flex-direction: column; align-items: center;
+    width: 100%; flex: 1;
+  }
+  .researcher-name {
+    font-family: 'Sora', sans-serif;
+    font-size: .88rem; font-weight: 700; color: var(--navy);
+    line-height: 1.35; margin-bottom: .25rem;
+  }
+  .researcher-level {
+    font-size: .65rem; font-weight: 700; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: .25rem;
+  }
+  .researcher-linha {
+    font-size: .76rem; color: var(--muted); line-height: 1.4;
+    margin-bottom: .8rem;
+  }
+
+  /* Contact icon-links */
+  .researcher-links {
+    display: flex; gap: .5rem; margin-top: auto;
+    padding-top: .8rem; justify-content: center;
+    border-top: 1px solid var(--line); width: 100%; flex-wrap: wrap;
+  }
+  .researcher-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1.5px solid var(--line); background: var(--bg);
+    color: var(--muted); text-decoration: none;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .researcher-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .researcher-link:hover          { background: var(--navy);    border-color: var(--navy);    color: #fff; }
+  .researcher-link.linkedin:hover { background: #0a66c2;        border-color: #0a66c2;        color: #fff; }
+  .researcher-link.lattes:hover   { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+  .researcher-link.email:hover    { background: #374151;        border-color: #374151;        color: #fff; }
+  .researcher-link.whatsapp:hover { background: #25D366;        border-color: #25D366;        color: #fff; }
+  .researcher-link.website:hover  { background: var(--blue);    border-color: var(--blue);    color: #fff; }
+
+  /* ─── NOTÍCIAS (Blogger feed) ─── */
+  .noticias { padding: 5rem 3rem; background: var(--surface); }
+
+  .noticias-header-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 1.5rem; margin-bottom: 3rem; flex-wrap: wrap;
+  }
+
+  .btn-ver-blog {
+    display: inline-flex; align-items: center; gap: .55rem;
+    font-size: .76rem; font-weight: 700;
+    color: var(--navy); text-decoration: none;
+    padding: .7rem 1.2rem; border-radius: 999px;
+    border: 2px solid var(--line); background: var(--bg);
+    transition: background .2s, border-color .2s, color .2s;
+    white-space: nowrap;
+  }
+  .btn-ver-blog svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .btn-ver-blog:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  /* Loading */
+  .noticias-loading {
+    display: flex; align-items: center; gap: 1rem;
+    color: var(--muted); font-size: .9rem; padding: 3rem 0;
+  }
+  .noticias-spinner {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--line); border-top-color: var(--navy);
+    animation: spin .8s linear infinite; flex-shrink: 0;
+  }
+
+  /* Empty / error */
+  .noticias-empty-state {
+    text-align: center; padding: 4rem 2rem; color: var(--muted);
+  }
+  .noticias-empty-state svg {
+    width: 48px; height: 48px; margin: 0 auto 1.2rem;
+    display: block; opacity: .3;
+  }
+  .noticias-empty-state p { font-size: .95rem; line-height: 1.75; }
+  .noticias-empty-state a { color: var(--crimson); font-weight: 600; }
+
+  /* Grid */
+  .noticias-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+
+  .noticia-card {
+    border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    background: var(--bg); display: flex; flex-direction: column;
+    text-decoration: none; color: inherit;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+  }
+  .noticia-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(15,23,42,.09);
+    border-color: rgba(43,74,143,.2);
+  }
+
+  /* Image area */
+  .noticia-img {
+    width: 100%; height: 190px;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0;
+  }
+  .noticia-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .noticia-card:hover .noticia-img img { transform: scale(1.04); }
+  .noticia-img-placeholder svg { width: 44px; height: 44px; stroke: rgba(255,255,255,.3); fill: none; stroke-width: 1.4; }
+
+  /* Body */
+  .noticia-body { padding: 1.5rem 1.6rem; flex: 1; display: flex; flex-direction: column; }
+  .noticia-meta { display: flex; align-items: center; gap: .7rem; margin-bottom: .85rem; }
+  .noticia-cat {
+    font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--crimson); background: rgba(169,52,52,.08);
+    padding: .25rem .7rem; border-radius: 999px;
+  }
+  .noticia-date { font-size: .72rem; color: var(--muted); font-weight: 500; }
+  .noticia-title {
+    font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--navy); line-height: 1.4; margin-bottom: .65rem;
+  }
+  .noticia-excerpt {
+    font-size: .87rem; line-height: 1.7; color: var(--muted); flex: 1;
+  }
+  .noticia-ler-mais {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-size: .75rem; font-weight: 700; color: var(--navy);
+    margin-top: 1.1rem; border-bottom: 2px solid var(--line);
+    padding-bottom: 1px; transition: color .2s, border-color .2s;
+  }
+  .noticia-ler-mais svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+  .noticia-card:hover .noticia-ler-mais { color: var(--crimson); border-color: var(--crimson); }
+
+  /* ─── PRODUÇÃO ─── */
+  .producao { padding: 5rem 3rem; background: var(--bg); }
+  .producao-note { background: var(--surface); padding: 1.8rem 2.2rem; border-left: 4px solid var(--navy); border-radius: 0 16px 16px 0; font-size: .95rem; line-height: 1.8; color: #374151; margin-bottom: 3rem; max-width: 680px; box-shadow: 0 4px 20px rgba(15,23,42,.04); }
+  .producao-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .producao-cat { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 2rem 1.8rem; box-shadow: 0 4px 16px rgba(15,23,42,.04); transition: transform .25s, box-shadow .25s; }
+  .producao-cat:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(15,23,42,.08); }
+  .producao-cat-icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--navy), var(--blue)); display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+  .producao-cat-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 1.6; }
+  .producao-cat-name { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: .55rem; }
+  .producao-cat-desc { font-size: .88rem; line-height: 1.7; color: var(--muted); }
+
+  /* ─── EVENTOS / AGENDA ─── */
+  .eventos { padding: 5rem 3rem; background: var(--surface); }
+
+  .eventos-header-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 1.5rem; margin-bottom: 3rem; flex-wrap: wrap;
+  }
+
+  .btn-add-calendar {
+    display: inline-flex; align-items: center; gap: .55rem;
+    font-size: .76rem; font-weight: 700;
+    color: var(--navy); text-decoration: none;
+    padding: .7rem 1.2rem; border-radius: 999px;
+    border: 2px solid var(--line); background: var(--bg);
+    transition: background .2s, border-color .2s, color .2s;
+    white-space: nowrap;
+  }
+  .btn-add-calendar svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .btn-add-calendar:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  /* Loading */
+  .eventos-loading {
+    display: flex; align-items: center; gap: 1rem;
+    color: var(--muted); font-size: .9rem; padding: 3rem 0;
+  }
+  .eventos-spinner {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--line); border-top-color: var(--navy);
+    animation: spin .8s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Empty / error */
+  .eventos-empty {
+    text-align: center; padding: 4rem 2rem; color: var(--muted);
+  }
+  .eventos-empty svg { width: 48px; height: 48px; margin: 0 auto 1.2rem; display: block; opacity: .35; }
+  .eventos-empty p { font-size: .95rem; line-height: 1.75; }
+
+  /* Events list */
+  .eventos-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .evento-item {
+    display: grid; grid-template-columns: 80px 1fr auto;
+    align-items: center; gap: 1.5rem;
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: 18px; padding: 1.4rem 1.6rem;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    text-decoration: none; color: inherit;
+  }
+  .evento-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(15,23,42,.08);
+    border-color: rgba(43,74,143,.2);
+  }
+
+  .evento-date-block {
+    display: flex; flex-direction: column; align-items: center;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    border-radius: 14px; padding: .7rem .5rem;
+    min-width: 64px; text-align: center;
+  }
+  .evento-day {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.6rem; font-weight: 800; color: #fff; line-height: 1;
+  }
+  .evento-month {
+    font-size: .62rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: rgba(255,255,255,.65);
+    margin-top: .2rem;
+  }
+  .evento-year {
+    font-size: .6rem; font-weight: 500;
+    color: rgba(255,255,255,.45); margin-top: .1rem;
+  }
+
+  .evento-info { min-width: 0; }
+  .evento-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem; font-weight: 700; color: var(--navy);
+    line-height: 1.35; margin-bottom: .35rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .evento-meta {
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  }
+  .evento-time {
+    display: flex; align-items: center; gap: .35rem;
+    font-size: .78rem; color: var(--muted); font-weight: 500;
+  }
+  .evento-time svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .evento-location {
+    display: flex; align-items: center; gap: .35rem;
+    font-size: .78rem; color: var(--muted); font-weight: 500;
+    min-width: 0;
+  }
+  .evento-location svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .evento-location span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+
+  .evento-arrow {
+    color: var(--muted); flex-shrink: 0; opacity: .4;
+    transition: opacity .2s, transform .2s;
+  }
+  .evento-item:hover .evento-arrow { opacity: 1; transform: translateX(3px); }
+  .evento-arrow svg { width: 18px; height: 18px; }
+
+  /* Multi-day badge */
+  .evento-multiday {
+    display: inline-block; font-size: .62rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--crimson); background: rgba(169,52,52,.08);
+    padding: .2rem .6rem; border-radius: 999px; margin-left: .6rem;
+  }
+
+  /* Iframe fallback */
+  .eventos-iframe-wrap { margin-top: 1rem; }
+  .eventos-iframe-label {
+    font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .eventos-iframe-wrap iframe {
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15,23,42,.08);
+  }
+
+  /* Footer link */
+  .eventos-footer { margin-top: 2.5rem; text-align: center; }
+  .btn-ver-agenda {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-size: .82rem; font-weight: 700; color: var(--navy);
+    text-decoration: none; padding: .85rem 1.6rem; border-radius: 999px;
+    border: 2px solid var(--navy); transition: background .2s, color .2s;
+  }
+  .btn-ver-agenda svg { width: 14px; height: 14px; }
+  .btn-ver-agenda:hover { background: var(--navy); color: #fff; }
+
+  /* ─── COLABORAR ─── */
+  .colaborar { background: linear-gradient(135deg, var(--crimson) 0%, #8a2020 100%); padding: 4rem 3rem; text-align: center; }
+  .colaborar h2 { font-family: 'Sora', sans-serif; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; color: #fff; margin-bottom: 1rem; }
+  .colaborar p { font-size: 1.05rem; color: rgba(255,255,255,.78); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.75; }
+
+  /* ─── CONTATO ─── */
+  .contato { background: radial-gradient(ellipse at 90% 10%, rgba(43,74,143,.3) 0%, transparent 35%), linear-gradient(135deg, #0b1428, #101a33 60%, #16264c 100%); padding: 5rem 3rem; color: rgba(255,255,255,.8); }
+  .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: start; }
+  .contato-intro { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,.6); max-width: 380px; margin: 1.5rem 0 2rem; }
+  .contato-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.8rem; }
+  .contato-icon { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contato-icon svg { width: 16px; height: 16px; stroke: rgba(255,255,255,.7); fill: none; stroke-width: 1.8; }
+  .contato-text { font-size: .93rem; line-height: 1.65; color: rgba(255,255,255,.7); }
+  .contato-text strong { display: block; font-size: .65rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: .25rem; }
+  .contato-text a { color: rgba(255,255,255,.8); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); }
+  .contato-text a:hover { color: #fff; border-color: #fff; }
+  .cnpq-badge { margin-top: 2.5rem; padding: 1.4rem 1.8rem; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; font-size: .72rem; font-weight: 500; letter-spacing: .03em; line-height: 1.8; color: rgba(255,255,255,.4); }
+  .cnpq-badge a { color: rgba(255,255,255,.65); }
+
+  /* ─── FOOTER ─── */
+  footer { background: #070e1e; padding: 3rem; display: grid; grid-template-columns: 1fr auto auto; gap: 2rem 5rem; align-items: start; }
+  .footer-brand .footer-name { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: .4rem; }
+  .footer-brand p { font-size: .72rem; font-weight: 500; color: rgba(255,255,255,.35); line-height: 1.8; }
+  .footer-col h4 { font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 1rem; }
+  .footer-col a { display: block; font-size: .78rem; font-weight: 500; color: rgba(255,255,255,.5); text-decoration: none; margin-bottom: .55rem; transition: color .2s; }
+  .footer-col a:hover { color: rgba(255,255,255,.9); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .researchers-grid,
+    .researchers-grid.faculty { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 960px) {
+    nav { padding: .9rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+    .hero { grid-template-columns: 1fr; padding: 6.5rem 1.5rem 5rem; }
+    .hero-left { padding-right: 0; }
+    .hero-right { display: none; }
+    .stat-strip-wrap { padding: 0 1.5rem; margin-top: -2rem; }
+    .stat-strip { grid-template-columns: repeat(2, 1fr); }
+    .sobre { padding: 3.5rem 1.5rem; }
+    .sobre-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .sobre-sidebar { position: static; }
+    .eixos { padding: 3.5rem 1.5rem; }
+    .eixos-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .linhas { padding: 3.5rem 1.5rem; }
+    .linhas-grid { grid-template-columns: 1fr; }
+    .pesquisadores { padding: 3.5rem 1.5rem; }
+    .researchers-grid,
+    .researchers-grid.faculty { grid-template-columns: repeat(2, 1fr); }
+    .noticias { padding: 3.5rem 1.5rem; }
+    .noticias-header-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .noticias-grid { grid-template-columns: 1fr; }
+    .producao { padding: 3.5rem 1.5rem; }
+    .producao-cats { grid-template-columns: 1fr; }
+    .eventos { padding: 3.5rem 1.5rem; }
+    .eventos-header-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .colaborar { padding: 3rem 1.5rem; }
+    .contato { padding: 3.5rem 1.5rem; }
+    .contato-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .stat-strip { grid-template-columns: 1fr; }
+    .researchers-grid,
+    .researchers-grid.faculty { grid-template-columns: 1fr; }
+    .noticias-grid { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; }
+    .evento-item { grid-template-columns: 64px 1fr; }
+    .evento-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Navegação principal">
+  <a href="#" class="nav-brand" aria-label="Página inicial do CEJUSPP">
+    <div class="nav-logo">
+      <img src="https://i.ibb.co/9mqnMFRv/logo-cor-PNG.png" alt="Logo CEJUSPP">
+    </div>
+    <div class="nav-wordmark">CEJUSPP<span>PPGSP · IUPERJ-UCAM</span></div>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#eixos">Eixos</a></li>
+    <li><a href="#linhas">Linhas</a></li>
+    <li><a href="#pesquisadores">Pesquisadores</a></li>
+    <li><a href="#noticias">Notícias</a></li>
+    <li><a href="#eventos">Agenda</a></li>
+    <li><a href="#producao">Publicações</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="https://dgp.cnpq.br/dgp/espelhogrupo/830540" target="_blank" rel="noopener" class="nav-action">Grupo no CNPq ↗</a></li>
+  </ul>
+
+  <!-- Language switcher: BR flag (funcional) + EN/ES/FR (decorativas) + globo Google (v28) -->
+  <div class="nav-lang-switcher" role="group" aria-label="Selecionar idioma">
+    <button class="nav-lang-btn active" data-lang="pt" onclick="gtranslateSwitch('pt')" aria-label="Português (original)" title="Português (original)">
+      <img src="https://flagcdn.com/w40/br.png" alt="Português (Brasil)">
+    </button>
+    <div class="nav-lang-decorative" aria-hidden="true">
+      <img src="https://flagcdn.com/w40/us.png" alt="">
+      <img src="https://flagcdn.com/w40/es.png" alt="">
+      <img src="https://flagcdn.com/w40/fr.png" alt="">
+    </div>
+    <!-- Globe button — exactly as v28 that confirmed working -->
+    <div class="nav-translate" aria-label="Selecionar idioma" title="Selecionar idioma">
+      <span class="nav-translate-meridian" aria-hidden="true"></span>
+      <div id="google_translate_element"></div>
+    </div>
+  </div>
+  <button class="nav-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+  <a href="#sobre" onclick="closeMobile()">Sobre</a>
+  <a href="#eixos" onclick="closeMobile()">Eixos de pesquisa</a>
+  <a href="#linhas" onclick="closeMobile()">Linhas de pesquisa</a>
+  <a href="#pesquisadores" onclick="closeMobile()">Pesquisadores</a>
+  <a href="#noticias" onclick="closeMobile()">Notícias</a>
+  <a href="#eventos" onclick="closeMobile()">Agenda</a>
+  <a href="#producao" onclick="closeMobile()">Publicações</a>
+  <a href="#contato" onclick="closeMobile()">Contato</a>
+  <a href="https://dgp.cnpq.br/dgp/espelhogrupo/830540" target="_blank" rel="noopener">Grupo no CNPq ↗</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <div class="hero-bg-img" aria-hidden="true"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Grupo de pesquisa certificado · CNPq · PPGSP/UCAM</div>
+    <h1 class="hero-title">Centro de Estudos em<br><em>Justiça Social</em><br>e Políticas Públicas</h1>
+    <p class="hero-desc">Grupo de pesquisa certificado pelo CNPq, vinculado ao PPGSP/IUPERJ-UCAM. Reunimos docentes, pesquisadores e estudantes em investigações sobre ideias, atores, instituições e disputas políticas constitutivas do processo de produção das políticas públicas.</p>
+    <div class="hero-ctas">
+      <a href="#linhas" class="btn btn-white">Conhecer linhas de pesquisa</a>
+      <a href="#pesquisadores" class="btn btn-glass">Ver pesquisadores</a>
+      <a href="https://dgp.cnpq.br/dgp/espelhogrupo/830540" target="_blank" rel="noopener" class="btn btn-ghost-dark">Acessar grupo no CNPq ↗</a>
+    </div>
+  </div>
+  <div class="hero-right" aria-label="Logo e agenda do CEJUSPP">
+    <div class="hero-right-col">
+
+      <!-- Logo grande com anéis decorativos -->
+      <div class="hero-logo-wrap">
+        <div class="hero-logo-ring-1"></div>
+        <div class="hero-logo-ring-2"></div>
+        <div class="hero-logo-circle">
+          <img src="https://i.ibb.co/9mqnMFRv/logo-cor-PNG.png" alt="CEJUSPP — Centro de Estudos em Justiça Social e Políticas Públicas">
+        </div>
+      </div>
+
+      <!-- Card de agenda que abraça a logo -->
+      <div class="hero-panel">
+        <div class="hero-panel-label">Agenda de pesquisa</div>
+        <h2>Justiça social, democracia e políticas públicas</h2>
+        <p>Estudos sobre ideias, atores, instituições e disputas políticas constitutivas do processo de produção das políticas públicas.</p>
+        <div class="hero-panel-axes">
+          <div class="hero-axis">
+            <div class="hero-axis-dot" style="background:rgba(169,52,52,.5)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <span class="hero-axis-text">Justiça Social e Desigualdades</span>
+          </div>
+          <div class="hero-axis">
+            <div class="hero-axis-dot" style="background:rgba(43,74,143,.6)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <span class="hero-axis-text">Democracia e Participação</span>
+          </div>
+          <div class="hero-axis">
+            <div class="hero-axis-dot" style="background:rgba(217,160,102,.4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <span class="hero-axis-text">Contextos e Conjunturas</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip-wrap" role="region" aria-label="Indicadores do grupo">
+  <div class="stat-strip">
+    <div class="stat-item">
+      <div class="stat-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="stat-text"><span class="stat-label-main">Grupo CNPq</span><span class="stat-label-sub">Certificado pela instituição</span></div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+      <div class="stat-text"><span class="stat-label-main">PPGSP / IUPERJ-UCAM</span><span class="stat-label-sub">Vínculo institucional</span></div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4"/></svg></div>
+      <div class="stat-text"><span class="stat-label-main">3 Linhas de pesquisa</span><span class="stat-label-sub">Políticas públicas e justiça social</span></div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="stat-text"><span class="stat-label-main">4 docentes · 15 em formação</span><span class="stat-label-sub">Pesquisadores vinculados</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTÍCIAS — antes do Sobre -->
+<section id="noticias" class="noticias">
+  <div class="section-inner">
+    <div class="noticias-header-row">
+      <div>
+        <span class="section-tag">Notícias</span>
+        <h2 class="section-title">Notícias e análises</h2>
+      </div>
+      <a href="https://cejuspp.blogspot.com" target="_blank" rel="noopener" class="btn-ver-blog">
+        Ver todas as notícias
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div id="noticias-loading" class="noticias-loading">
+      <div class="noticias-spinner"></div>
+      <span>Carregando notícias...</span>
+    </div>
+    <div id="noticias-empty" class="noticias-empty-state" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <p>Nenhuma notícia publicada ainda.<br>Em breve o grupo começará a publicar conteúdos aqui.</p>
+    </div>
+    <div id="noticias-error" class="noticias-empty-state" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p>Não foi possível carregar as notícias.<br>
+        <a href="https://cejuspp.blogspot.com" target="_blank" rel="noopener">Acesse o blog diretamente ↗</a>
+      </p>
+    </div>
+    <div id="noticias-grid" class="noticias-grid" style="display:none"></div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="sobre">
+  <div class="section-inner">
+    <div class="sobre-grid">
+      <div class="sobre-sidebar">
+        <div class="section-header">
+          <span class="section-tag">01 — Sobre</span>
+          <h2 class="section-title">O CEJUSPP</h2>
+        </div>
+        <blockquote class="sobre-quote">"Políticas públicas resultam de, e reagem a, transformações sociais — e ao mesmo tempo moldam comportamentos ao intervirem na vida das pessoas."</blockquote>
+      </div>
+      <div class="sobre-body">
+        <p>O CEJUSPP é composto por docentes, pesquisadores e estudantes de diferentes áreas de conhecimento. Tem como propósito o desenvolvimento de pesquisas e projetos de extensão sobre <strong>políticas públicas</strong> a partir da perspectiva teórico-analítica da sociologia política e de considerações acerca da <strong>justiça social</strong>.</p>
+        <p>São eixos estruturantes os temas de justiça social e democracia. O grupo considera as políticas públicas em perspectiva relacional e histórica, questionando como elas traduzem e respondem aos conflitos sociais e se reproduzem ao longo do tempo.</p>
+        <p>O CEJUSPP trabalha com abordagens cognitivas, que consideram os atores e as ideias em disputa, e desenvolve análises a partir dos contextos e da conjuntura que atravessam o processo de produção das políticas públicas.</p>
+        <div class="tag-cloud">
+          <span class="tag">Sociologia Política</span>
+          <span class="tag">Políticas Públicas</span>
+          <span class="tag">Justiça Social</span>
+          <span class="tag">Democracia</span>
+          <span class="tag">Análise Cognitiva</span>
+          <span class="tag">Participação</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EIXOS -->
+<section id="eixos" class="eixos">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag light">02 — Eixos</span>
+      <h2 class="section-title light">O que pesquisamos</h2>
+    </div>
+    <p class="eixos-lead">Três eixos temáticos orientam a agenda intelectual do CEJUSPP, articulando questões teóricas e empíricas sobre o campo das políticas públicas.</p>
+    <div class="eixos-grid">
+      <div class="eixo-card">
+        <div class="eixo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="eixo-name">Justiça Social</div>
+        <p class="eixo-desc">Como políticas públicas enfrentam, reproduzem ou transformam desigualdades sociais, econômicas e políticas ao longo do tempo.</p>
+      </div>
+      <div class="eixo-card">
+        <div class="eixo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="eixo-name">Democracia e Participação</div>
+        <p class="eixo-desc">Como atores, ideias, valores e processos participativos influenciam decisões públicas e conformam disputas no campo das políticas.</p>
+      </div>
+      <div class="eixo-card">
+        <div class="eixo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="eixo-name">Contextos e Conjunturas</div>
+        <p class="eixo-desc">Como políticas públicas são moldadas por disputas históricas, institucionais e sociais — e como se transformam com as conjunturas políticas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINHAS -->
+<section id="linhas" class="linhas">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">03 — Linhas</span>
+      <h2 class="section-title">Linhas de pesquisa</h2>
+    </div>
+    <div class="linhas-grid">
+      <div class="linha-card">
+        <div class="linha-num">Linha 01</div>
+        <div class="linha-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4"/></svg></div>
+        <h3 class="linha-name">Estudos de Políticas Públicas, Contextos e Conjunturas</h3>
+        <p class="linha-desc">Investiga como políticas públicas são formuladas, disputadas e transformadas em diferentes contextos históricos, sociais e institucionais.</p>
+        <div class="linha-label">Pesquisadores vinculados</div>
+        <ul class="linha-members">
+          <li>Daniel Santiago Coutinho de Miranda</li>
+          <li>Fernanda Baldi Pessanha</li>
+          <li>José Carlos Farias de Mello</li>
+          <li>Thomaz José Portugal Coelho e Santos</li>
+        </ul>
+      </div>
+      <div class="linha-card">
+        <div class="linha-num">Linha 02</div>
+        <div class="linha-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3 class="linha-name">Valores, Ideias e Atores — Perspectivas Cognitivas e Participativas</h3>
+        <p class="linha-desc">Examina como valores, ideias e narrativas em disputa influenciam as políticas públicas, com abordagens cognitivas e participativas.</p>
+        <div class="linha-label">Pesquisadores vinculados</div>
+        <ul class="linha-members">
+          <li>Alexandre Monteiro Gomes</li>
+          <li>Jailton da Costa Gonçalves</li>
+          <li>João Otávio Galbieri</li>
+          <li>Priscilla da Silva Rodrigues Fonsêca</li>
+          <li>Thaisa Gomes Sales</li>
+        </ul>
+      </div>
+      <div class="linha-card">
+        <div class="linha-num">Linha 03</div>
+        <div class="linha-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 class="linha-name">Justiça Social e Políticas Públicas</h3>
+        <p class="linha-desc">Articula teorias da justiça social à análise empírica de políticas públicas, examinando como desigualdades estruturais são reproduzidas ou enfrentadas.</p>
+        <div class="linha-label">Pesquisadores vinculados</div>
+        <ul class="linha-members">
+          <li>Katia Christina Menezes da Silva</li>
+          <li>Luciene Barcellos Pereira</li>
+          <li>Luria da Silva Ferreira</li>
+          <li>Marco Antonio Casal Oliveira</li>
+          <li>Yasmin Menezes Domingues</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PESQUISADORES -->
+<section id="pesquisadores" class="pesquisadores">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">04 — Pessoas</span>
+      <h2 class="section-title">Pesquisadores</h2>
+    </div>
+
+    <!-- CORPO DOCENTE -->
+    <div class="researchers-block">
+      <p class="subsection-title">Corpo docente</p>
+      <div class="researchers-grid faculty">
+
+        <div class="researcher-card">
+          <div class="researcher-photo">
+            <img src="https://i.ibb.co/V0Q34C0t/3.png" alt="Camila Gonçalves De Mario">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Camila Gonçalves De Mario</div>
+            <div class="researcher-level">Líder do grupo · Doutora</div>
+            <div class="researcher-linha">Sociologia Política · PPGSP/UCAM</div>
+            <div class="researcher-links">
+              <a href="http://lattes.cnpq.br/4353113348878044" target="_blank" rel="noopener" class="researcher-link lattes" aria-label="Lattes de Camila">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo">
+            <img src="https://i.ibb.co/9mqJD9Mr/2.png" alt="Alexândria dos Santos Alexim">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Alexândria dos Santos Alexim</div>
+            <div class="researcher-level">Doutora</div>
+            <div class="researcher-links">
+              <a href="http://lattes.cnpq.br/5446898913842762" target="_blank" rel="noopener" class="researcher-link lattes" aria-label="Lattes de Alexândria">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo">
+            <img src="https://i.ibb.co/PGcyknQH/4.png" alt="Isadora Vianna Sento-Sé">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Isadora Vianna Sento-Sé</div>
+            <div class="researcher-level">Doutora</div>
+            <div class="researcher-links">
+              <a href="https://lattes.cnpq.br/0928468864929191" target="_blank" rel="noopener" class="researcher-link lattes" aria-label="Lattes de Isadora">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo">
+            <img src="https://i.ibb.co/KpsScRm3/2.png" alt="Regina Claudia Laisner">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Regina Claudia Laisner</div>
+            <div class="researcher-level">Doutora</div>
+            <div class="researcher-links">
+              <a href="http://lattes.cnpq.br/2849922787767639" target="_blank" rel="noopener" class="researcher-link lattes" aria-label="Currículo Lattes de Regina Claudia">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DOUTORADO -->
+    <div class="researchers-block">
+      <p class="subsection-title">Doutorado</p>
+      <div class="researchers-grid">
+
+        <div class="researcher-card">
+          <div class="researcher-photo red">
+            <img src="https://i.ibb.co/KxFnfZwn/Design-sem-nome.png" alt="Camila Freire">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Camila Freire</div>
+            <div class="researcher-level">Doutorado</div>
+            <div class="researcher-links">
+              <a href="https://www.linkedin.com/in/camila-freire/" target="_blank" rel="noopener" class="researcher-link linkedin" aria-label="LinkedIn de Camila Freire">
+                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+              <a href="http://lattes.cnpq.br/9761782423812503" target="_blank" rel="noopener" class="researcher-link lattes" aria-label="Currículo Lattes de Camila Freire">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </a>
+              <a href="mailto:capifreire@gmail.com" class="researcher-link email" aria-label="E-mail de Camila Freire">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo red">
+            <img src="https://i.ibb.co/WvSK4hDL/13.png" alt="Daniel Santiago Coutinho de Miranda">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Daniel Santiago Coutinho de Miranda</div>
+            <div class="researcher-level">Doutorado</div>
+            <div class="researcher-linha">Linha 01 — Contextos e Conjunturas</div>
+            <div class="researcher-links">
+              <a href="https://www.linkedin.com/in/danielsantiagobr/" target="_blank" rel="noopener" class="researcher-link linkedin" aria-label="LinkedIn de Daniel Santiago">
+                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+              <a href="http://lattes.cnpq.br/1837025489660807" target="_blank" rel="noopener" class="researcher-link lattes" aria-label="Currículo Lattes de Daniel Santiago">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </a>
+              <a href="mailto:danielsantiagos@gmail.com" class="researcher-link email" aria-label="E-mail de Daniel Santiago">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </a>
+              <a href="https://dsantiago.com.br" target="_blank" rel="noopener" class="researcher-link website" aria-label="Site pessoal de Daniel Santiago">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo red">
+            <img src="https://i.ibb.co/67tBwXBB/11.png" alt="Fernanda Baldi Pessanha">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Fernanda Baldi Pessanha</div>
+            <div class="researcher-level">Doutorado</div>
+            <div class="researcher-linha">Linha 01 — Contextos e Conjunturas</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo red">
+            <img src="https://i.ibb.co/wNWWjfJP/15.png" alt="Jailton da Costa Gonçalves">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Jailton da Costa Gonçalves</div>
+            <div class="researcher-level">Doutorado</div>
+            <div class="researcher-linha">Linha 02 — Valores, Ideias e Atores</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo red">
+            <img src="https://i.ibb.co/h1yP7t1D/10.png" alt="João Otávio Galbieri">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">João Otávio Galbieri</div>
+            <div class="researcher-level">Doutorado</div>
+            <div class="researcher-linha">Linha 02 — Valores, Ideias e Atores</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo red">
+            <img src="https://i.ibb.co/R8z5zLQ/12.png" alt="José Carlos Farias de Mello">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">José Carlos Farias de Mello</div>
+            <div class="researcher-level">Doutorado</div>
+            <div class="researcher-linha">Linha 01 — Contextos e Conjunturas</div>
+            <div class="researcher-links">
+              <a href="http://lattes.cnpq.br/0910502872123293" target="_blank" rel="noopener" class="researcher-link lattes" aria-label="Currículo Lattes de José Carlos">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </a>
+              <a href="mailto:profcarlosmello644@gmail.com" class="researcher-link email" aria-label="E-mail pessoal de José Carlos">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </a>
+              <a href="mailto:carlos.mello@professor.ucam.edu.br" class="researcher-link email" aria-label="E-mail institucional de José Carlos">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/><line x1="12" y1="13" x2="12" y2="17"/><line x1="10" y1="15" x2="14" y2="15"/></svg>
+              </a>
+              <a href="https://wa.me/5521967243724" target="_blank" rel="noopener" class="researcher-link whatsapp" aria-label="WhatsApp de José Carlos">
+                <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo red">
+            <img src="https://i.ibb.co/Y432FSCM/9.png" alt="Katia Christina Menezes da Silva">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Katia Christina Menezes da Silva</div>
+            <div class="researcher-level">Doutorado</div>
+            <div class="researcher-linha">Linha 03 — Justiça Social</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo red">
+            <img src="https://i.ibb.co/rKpzvZXJ/12.png" alt="Luciene Barcellos Pereira">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Luciene Barcellos Pereira</div>
+            <div class="researcher-level">Doutorado</div>
+            <div class="researcher-linha">Linha 03 — Justiça Social</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo red">
+            <img src="https://i.ibb.co/zhbvwWMN/7.png" alt="Thomaz José Portugal Coelho e Santos">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Thomaz José Portugal Coelho e Santos</div>
+            <div class="researcher-level">Doutorado</div>
+            <div class="researcher-linha">Linha 01 — Contextos e Conjunturas</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo red">
+            <img src="https://i.ibb.co/Kcx0YFCb/6.png" alt="Vinícius Horácio Pinto Guião">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Vinícius Horácio Pinto Guião</div>
+            <div class="researcher-level">Doutorado</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MESTRADO -->
+    <div class="researchers-block">
+      <p class="subsection-title">Mestrado</p>
+      <div class="researchers-grid">
+
+        <div class="researcher-card">
+          <div class="researcher-photo"><span class="researcher-monogram">A</span></div>
+          <div class="researcher-body">
+            <div class="researcher-name">Alexandre Monteiro Gomes</div>
+            <div class="researcher-level">Mestrado</div>
+            <div class="researcher-linha">Linha 02 — Valores, Ideias e Atores</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo">
+            <img src="https://i.ibb.co/sJ2HF0q8/8.png" alt="Luria da Silva Ferreira">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Luria da Silva Ferreira</div>
+            <div class="researcher-level">Mestrado</div>
+            <div class="researcher-linha">Linha 03 — Justiça Social</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo">
+            <img src="https://i.ibb.co/zHtxvmYV/10.png" alt="Marco Antonio Casal Oliveira">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Marco Antonio Casal Oliveira</div>
+            <div class="researcher-level">Mestrado</div>
+            <div class="researcher-linha">Linha 03 — Justiça Social</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo">
+            <img src="https://i.ibb.co/pTqfbLV/11.png" alt="Priscilla da Silva Rodrigues Fonsêca">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Priscilla da Silva Rodrigues Fonsêca</div>
+            <div class="researcher-level">Mestrado</div>
+            <div class="researcher-linha">Linha 02 — Valores, Ideias e Atores</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+        <div class="researcher-card">
+          <div class="researcher-photo">
+            <img src="https://i.ibb.co/67ttTdDZ/14.png" alt="Thaisa Gomes Sales">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Thaisa Gomes Sales</div>
+            <div class="researcher-level">Mestrado</div>
+            <div class="researcher-linha">Linha 02 — Valores, Ideias e Atores</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GRADUAÇÃO -->
+    <div class="researchers-block">
+      <p class="subsection-title">Graduação</p>
+      <div class="researchers-grid">
+
+        <div class="researcher-card">
+          <div class="researcher-photo gold">
+            <img src="https://i.ibb.co/pvnLQJ5F/5.png" alt="Yasmin Menezes Domingues">
+          </div>
+          <div class="researcher-body">
+            <div class="researcher-name">Yasmin Menezes Domingues</div>
+            <div class="researcher-level">Graduação</div>
+            <div class="researcher-linha">Linha 03 — Justiça Social</div>
+            <div class="researcher-links"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRODUÇÃO ACADÊMICA -->
+<section id="producao" class="producao">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">06 — Produção</span>
+      <h2 class="section-title">Produção acadêmica</h2>
+    </div>
+    <div class="producao-note">A produção acadêmica do grupo será atualizada à medida que publicações, eventos e relatórios forem consolidados. O CEJUSPP está em fase de consolidação de sua agenda de pesquisa.</div>
+    <div class="producao-cats">
+      <div class="producao-cat">
+        <div class="producao-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div class="producao-cat-name">Artigos e Capítulos</div>
+        <p class="producao-cat-desc">Publicações em periódicos científicos e coletâneas sobre políticas públicas, justiça social e democracia.</p>
+      </div>
+      <div class="producao-cat">
+        <div class="producao-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="producao-cat-name">Trabalhos em Eventos</div>
+        <p class="producao-cat-desc">Comunicações e pôsteres apresentados em congressos, seminários e encontros científicos nacionais e internacionais.</p>
+      </div>
+      <div class="producao-cat">
+        <div class="producao-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="producao-cat-name">Projetos e Relatórios</div>
+        <p class="producao-cat-desc">Projetos de pesquisa, relatórios técnicos e publicações de extensão vinculados às atividades do centro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos" class="eventos">
+  <div class="section-inner">
+    <div class="eventos-header-row">
+      <div>
+        <span class="section-tag">07 — Agenda</span>
+        <h2 class="section-title">Eventos e atividades</h2>
+      </div>
+      <a href="https://calendar.google.com/calendar/r?cid=cejuspp%40gmail.com"
+         target="_blank" rel="noopener" class="btn-add-calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+        Adicionar à minha agenda
+      </a>
+    </div>
+
+    <!-- Loading state -->
+    <div id="eventos-loading" class="eventos-loading">
+      <div class="eventos-spinner"></div>
+      <span>Carregando eventos...</span>
+    </div>
+
+    <!-- Empty state -->
+    <div id="eventos-empty" class="eventos-empty" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <p>Nenhum evento programado no momento.<br>Acompanhe pelo e-mail do grupo para novidades.</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="eventos-error" class="eventos-empty" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p>Não foi possível carregar a agenda no momento.<br>Tente novamente em instantes.</p>
+    </div>
+
+    <!-- Iframe fallback (shown only if all proxies fail) -->
+    <div id="eventos-iframe-wrap" class="eventos-iframe-wrap" style="display:none">
+      <p class="eventos-iframe-label">Agenda do CEJUSPP</p>
+      <iframe
+        src="https://calendar.google.com/calendar/embed?src=cejuspp%40gmail.com&ctz=America%2FSao_Paulo&mode=AGENDA&showTitle=0&showNav=1&showDate=0&showPrint=0&showTabs=0&showCalendars=0"
+        style="border:0" width="100%" height="480" frameborder="0" scrolling="no"
+        title="Agenda do CEJUSPP"></iframe>
+    </div>
+
+    <!-- Events list -->
+    <div id="eventos-list" class="eventos-list" style="display:none"></div>
+
+    <!-- Link to full calendar -->
+    <div id="eventos-footer" class="eventos-footer" style="display:none">
+      <a href="https://calendar.google.com/calendar/embed?src=cejuspp%40gmail.com&ctz=America%2FSao_Paulo&mode=AGENDA"
+         target="_blank" rel="noopener" class="btn-ver-agenda">
+        Ver agenda completa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COLABORAR -->
+<section class="colaborar" aria-label="Chamada para colaboração">
+  <h2>Quer colaborar com o CEJUSPP?</h2>
+  <p>O centro está aberto a colaborações de pesquisadores, instituições parceiras e estudantes interessados nos temas de justiça social, democracia e políticas públicas.</p>
+  <a href="#contato" class="btn btn-red">Entre em contato</a>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contato">
+  <div class="section-inner">
+    <div class="contato-grid">
+      <div>
+        <div class="section-header">
+          <span class="section-tag light">08 — Contato</span>
+          <h2 class="section-title light">Fale com o grupo</h2>
+        </div>
+        <p class="contato-intro">Entre em contato para saber mais sobre nossas pesquisas, eventos e oportunidades de colaboração.</p>
+        <div class="cnpq-badge">
+          Grupo certificado pelo CNPq · Diretório de Grupos de Pesquisa<br>
+          <a href="https://dgp.cnpq.br/dgp/espelhogrupo/830540" target="_blank" rel="noopener">dgp.cnpq.br/dgp/espelhogrupo/830540</a>
+        </div>
+      </div>
+      <div>
+        <div class="contato-item">
+          <div class="contato-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="contato-text"><strong>Endereço</strong>Rua Joana Angélica, 63 — Andar P<br>Ipanema, Rio de Janeiro — RJ · CEP 22420-030</div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="contato-text"><strong>Telefone</strong><a href="tel:+5521979235697">(21) 97923-5697</a></div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="contato-text"><strong>E-mail</strong><a href="mailto:cejuspp@outlook.com.br">cejuspp@outlook.com.br</a></div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div class="contato-text"><strong>Website</strong><a href="https://www.iuperj.org" target="_blank" rel="noopener">www.iuperj.org</a></div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <div class="contato-text"><strong>Vínculo institucional</strong>Programa de Pós-Graduação em Sociologia Política<br>IUPERJ · Universidade Cândido Mendes (UCAM)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-brand">
+    <div class="footer-name">CEJUSPP</div>
+    <p>Centro de Estudos em Justiça Social e Políticas Públicas<br>Grupo de pesquisa certificado pelo CNPq<br>PPGSP/IUPERJ · Universidade Cândido Mendes (UCAM)<br>© 2026</p>
+  </div>
+  <div class="footer-col">
+    <h4>Vínculo institucional</h4>
+    <a href="https://www.iuperj.org" target="_blank" rel="noopener">IUPERJ / UCAM</a>
+    <a href="https://dgp.cnpq.br/dgp/espelhogrupo/830540" target="_blank" rel="noopener">CNPq — Diretório de Grupos</a>
+    <a href="https://unesp.br" target="_blank" rel="noopener">UNESP/Franca (parceira)</a>
+  </div>
+  <div class="footer-col">
+    <h4>Navegação</h4>
+    <a href="#sobre">Sobre</a>
+    <a href="#eixos">Eixos de pesquisa</a>
+    <a href="#linhas">Linhas de pesquisa</a>
+    <a href="#pesquisadores">Pesquisadores</a>
+    <a href="#noticias">Notícias</a>
+    <a href="#producao">Publicações</a>
+    <a href="#contato">Contato</a>
+  </div>
+</footer>
+
+<script>
+  // ─── BLOGGER FEED ───
+  (function () {
+    const BLOG_URL  = 'https://cejuspp.blogspot.com';
+    const MAX_POSTS = 6;
+
+    const elLoading = document.getElementById('noticias-loading');
+    const elEmpty   = document.getElementById('noticias-empty');
+    const elError   = document.getElementById('noticias-error');
+    const elGrid    = document.getElementById('noticias-grid');
+
+    const MONTHS_PT = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      return `${d.getDate()} ${MONTHS_PT[d.getMonth()]}. ${d.getFullYear()}`;
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    function truncate(text, max) {
+      text = text.trim();
+      return text.length > max ? text.slice(0, max).replace(/\s+\S*$/, '') + '…' : text;
+    }
+
+    function getImage(entry) {
+      // Try media$thumbnail first
+      if (entry.media$thumbnail && entry.media$thumbnail.url) {
+        return entry.media$thumbnail.url.replace(/\/s[0-9]+-c\//, '/s600-c/');
+      }
+      // Try to find first img in content
+      const content = (entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || '';
+      const match = content.match(/<img[^>]+src=["']([^"']+)["']/i);
+      return match ? match[1] : null;
+    }
+
+    function renderPosts(entries) {
+      if (!entries || entries.length === 0) {
+        elLoading.style.display = 'none';
+        elEmpty.style.display   = 'block';
+        return;
+      }
+
+      elLoading.style.display = 'none';
+      elGrid.style.display    = 'grid';
+
+      elGrid.innerHTML = entries.slice(0, MAX_POSTS).map(entry => {
+        const title   = entry.title.$t || 'Sem título';
+        const link    = (entry.link.find(l => l.rel === 'alternate') || {}).href || BLOG_URL;
+        const date    = formatDate(entry.published.$t);
+        const content = (entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || '';
+        const excerpt = truncate(stripHtml(content), 160);
+        const imgSrc  = getImage(entry);
+
+        const imgHtml = imgSrc
+          ? `<img src="${imgSrc}" alt="${title}" loading="lazy">`
+          : `<svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+
+        return `
+          <a class="noticia-card" href="${link}" target="_blank" rel="noopener" aria-label="${title}">
+            <div class="noticia-img">${imgHtml}</div>
+            <div class="noticia-body">
+              <div class="noticia-meta">
+                <span class="noticia-cat">Notícia</span>
+                <span class="noticia-date">${date}</span>
+              </div>
+              <h3 class="noticia-title">${title}</h3>
+              <p class="noticia-excerpt">${excerpt}</p>
+              <span class="noticia-ler-mais">
+                Ler mais
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </a>`;
+      }).join('');
+    }
+
+    // Blogger JSON feed via JSONP — loaded as a <script> tag (alt=json-in-script),
+    // not fetch(), so it isn't subject to CORS/proxy restrictions inside Google Sites.
+    const CALLBACK_NAME = 'cejusppBlogCallback';
+    let blogTimedOut = false;
+
+    window[CALLBACK_NAME] = function (json) {
+      if (blogTimedOut) return; // arrived too late, error already shown
+      const entries = (json && json.feed && json.feed.entry) || [];
+      renderPosts(entries);
+    };
+
+    const feedUrl =
+      `${BLOG_URL}/feeds/posts/default` +
+      `?alt=json-in-script&max-results=${MAX_POSTS}&orderby=published` +
+      `&callback=${CALLBACK_NAME}`;
+
+    const scriptEl = document.createElement('script');
+    scriptEl.src = feedUrl;
+    scriptEl.onerror = function () {
+      blogTimedOut = true;
+      elLoading.style.display = 'none';
+      elError.style.display   = 'block';
+    };
+    document.head.appendChild(scriptEl);
+
+    // Safety net: if the callback never fires (blocked, slow, etc.), show error
+    setTimeout(() => {
+      if (elLoading.style.display !== 'none') {
+        blogTimedOut = true;
+        elLoading.style.display = 'none';
+        elError.style.display   = 'block';
+      }
+    }, 10000);
+  })();
+
+  // ─── GOOGLE CALENDAR — multi-proxy iCal with iframe fallback ───
+  (function () {
+    const CALENDAR_ID  = 'cejuspp@gmail.com';
+    const CALENDAR_ENC = encodeURIComponent(CALENDAR_ID);
+    const MAX_EVENTS   = 8;
+    const ICAL_URL     = `https://calendar.google.com/calendar/ical/${CALENDAR_ENC}/public/basic.ics`;
+
+    const elLoading = document.getElementById('eventos-loading');
+    const elEmpty   = document.getElementById('eventos-empty');
+    const elError   = document.getElementById('eventos-error');
+    const elList    = document.getElementById('eventos-list');
+    const elFooter  = document.getElementById('eventos-footer');
+    const elIframe  = document.getElementById('eventos-iframe-wrap');
+
+    const MONTHS_PT = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+    // Multiple free CORS proxies to try in order
+    const PROXIES = [
+      url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+      url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+      url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
+    ];
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function unfold(text) {
+      return text.replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '');
+    }
+
+    function getProp(block, key) {
+      const re = new RegExp(`^${key}(?:;[^:]*)?:(.*)$`, 'mi');
+      const m  = block.match(re);
+      return m ? m[1].replace(/\\n/g,'\n').replace(/\\,/g,',').replace(/\\/g,'').trim() : '';
+    }
+
+    function parseICalDate(str) {
+      if (!str) return null;
+      str = str.replace(/\r/g,'').trim();
+      if (str.length === 8) {
+        return new Date(+str.slice(0,4), +str.slice(4,6)-1, +str.slice(6,8));
+      }
+      const y=str.slice(0,4), mo=str.slice(4,6), d=str.slice(6,8);
+      const h=str.slice(9,11)||'00', mi=str.slice(11,13)||'00';
+      if (str.endsWith('Z')) {
+        // UTC → Brasília (UTC-3)
+        return new Date(Date.UTC(+y,+mo-1,+d,+h,+mi) - 3*60*60*1000);
+      }
+      return new Date(+y, +mo-1, +d, +h, +mi);
+    }
+
+    function parseICalFeed(text) {
+      text = unfold(text);
+      const events = [];
+      const re = /BEGIN:VEVENT([\s\S]*?)END:VEVENT/g;
+      let m;
+      const now = new Date();
+
+      while ((m = re.exec(text)) !== null) {
+        const block      = m[1];
+        const dtStartRaw = getProp(block, 'DTSTART');
+        const dtEndRaw   = getProp(block, 'DTEND');
+        const summary    = getProp(block, 'SUMMARY') || 'Evento';
+        const location   = getProp(block, 'LOCATION');
+        const url        = getProp(block, 'URL');
+        const start      = parseICalDate(dtStartRaw);
+        const end        = parseICalDate(dtEndRaw);
+
+        if (!start || start < now) continue;
+
+        events.push({
+          start, end, summary, location, url,
+          allDay: !dtStartRaw.includes('T')
+        });
+      }
+
+      events.sort((a,b) => a.start - b.start);
+      return events.slice(0, MAX_EVENTS);
+    }
+
+    function renderEvents(events) {
+      if (!events || events.length === 0) {
+        elLoading.style.display = 'none';
+        elEmpty.style.display   = 'block';
+        return;
+      }
+
+      elLoading.style.display = 'none';
+      elList.style.display    = 'flex';
+      elFooter.style.display  = 'block';
+
+      elList.innerHTML = events.map(ev => {
+        const d     = ev.start;
+        const day   = pad(d.getDate());
+        const month = MONTHS_PT[d.getMonth()];
+        const year  = d.getFullYear();
+        const time  = ev.allDay
+          ? 'Dia inteiro'
+          : `${pad(d.getHours())}h${d.getMinutes() !== 0 ? pad(d.getMinutes()) : ''}`;
+        const multi = ev.end && (ev.end - ev.start) > 24*60*60*1000;
+        const loc   = ev.location ? ev.location.split(',')[0] : '';
+        const link  = ev.url || `https://calendar.google.com/calendar/r?cid=${CALENDAR_ENC}`;
+
+        return `
+          <a class="evento-item" href="${link}" target="_blank" rel="noopener" aria-label="${ev.summary}">
+            <div class="evento-date-block">
+              <span class="evento-day">${day}</span>
+              <span class="evento-month">${month}</span>
+              <span class="evento-year">${year}</span>
+            </div>
+            <div class="evento-info">
+              <div class="evento-title">
+                ${ev.summary}
+                ${multi ? '<span class="evento-multiday">Vários dias</span>' : ''}
+              </div>
+              <div class="evento-meta">
+                <span class="evento-time">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ${time}
+                </span>
+                ${loc ? `<span class="evento-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>${loc}</span>
+                </span>` : ''}
+              </div>
+            </div>
+            <div class="evento-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </a>`;
+      }).join('');
+    }
+
+    // Try each proxy in sequence until one works
+    function tryProxy(index) {
+      if (index >= PROXIES.length) {
+        // All proxies failed — show iframe fallback
+        elLoading.style.display  = 'none';
+        elIframe.style.display   = 'block';
+        elFooter.style.display   = 'block';
+        return;
+      }
+
+      const proxyUrl = PROXIES[index](ICAL_URL);
+
+      fetch(proxyUrl, { signal: AbortSignal.timeout(8000) })
+        .then(r => { if (!r.ok) throw new Error('bad response'); return r.json().catch(() => r.text()); })
+        .then(data => {
+          // allorigins returns { contents: "..." }, others return plain text
+          const text = typeof data === 'object' && data.contents ? data.contents : data;
+          if (!text || !text.includes('BEGIN:VCALENDAR')) throw new Error('not ical');
+          renderEvents(parseICalFeed(text));
+        })
+        .catch(() => tryProxy(index + 1));
+    }
+
+    tryProxy(0);
+  })();
+
+  const toggle = document.getElementById('menuToggle');
+  const menu   = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  function closeMobile() {
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // ─── ANCHOR NAV — works inside Google Sites iframes ───
+  // Google Sites strips #hash from URLs, so we intercept all anchor clicks
+  // and scroll manually using scrollIntoView instead of relying on href="#id"
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const id = this.getAttribute('href').replace('#', '');
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      // Account for fixed nav height (~64px)
+      const navH = document.querySelector('nav') ? document.querySelector('nav').offsetHeight : 64;
+      const top  = target.getBoundingClientRect().top + window.pageYOffset - navH - 8;
+      window.scrollTo({ top, behavior: 'smooth' });
+      closeMobile();
+    });
+  });
+</script>
+
+<!-- ─── GOOGLE TRANSLATE WIDGET ─── -->
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'pt',
+      includedLanguages: 'pt,en,es,fr',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+
+  // ─── Restore original (Portuguese) ───
+  // Clears Google's translation cookie and reloads the page
+  function gtranslateSwitch(lang) {
+    if (lang !== 'pt') return;
+    const expire = 'expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+    document.cookie = 'googtrans=; ' + expire;
+    document.cookie = 'googtrans=; ' + expire + '; domain=' + location.hostname;
+    document.cookie = 'googtrans=; ' + expire + '; domain=.' + location.hostname;
+    location.reload();
+  }
+
+  // On load, mark the BR flag as active only if no translation is applied
+  document.addEventListener('DOMContentLoaded', () => {
+    const translated = /googtrans=\/[a-z]{2}\/(?!pt)[a-z]{2}/.test(document.cookie);
+    const ptBtn = document.querySelector('.nav-lang-btn[data-lang="pt"]');
+    if (ptBtn) ptBtn.classList.toggle('active', !translated);
+  });
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
