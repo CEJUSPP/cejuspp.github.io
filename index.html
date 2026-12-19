@@ -952,6 +952,11 @@ body :focus-visible{outline:3px solid #135987;outline-offset:3px;box-shadow:0 0 
 #pesquisadores .researcher-body{margin-top:18px}
 #pesquisadores .researcher-link{border-color:transparent;background:#eff5f9}
 #pesquisadores .researcher-link:hover{color:white;background:#163957}
+#pesquisadores .researcher-link.orcid:hover{background:#3d6b3d;border-color:#3d6b3d}
+#pesquisadores .researcher-link.linkedin:hover{background:#0a66c2;border-color:#0a66c2}
+#pesquisadores .researcher-link.instagram:hover{background:#8a3060;border-color:#8a3060}
+#pesquisadores .researcher-link.academia:hover,#pesquisadores .researcher-link.email:hover{background:#3a4a5c;border-color:#3a4a5c}
+#pesquisadores .researcher-link.website:hover{background:#2d5a40;border-color:#2d5a40}
 #producao{background:radial-gradient(ellipse at 70% 50%,#d9e8f4,transparent 55%),linear-gradient(#eaf2f8,#fff)}
 #producao .producao-note{border:0;padding:0;font-size:.98rem}
 #producao .producao-cat{border:none;box-shadow:none;background:none;padding:0 10px}
@@ -1241,6 +1246,7 @@ footer .footer-col .footer-h{color:#c3ddf0}
 #pesquisadores .researcher-body:has(.researcher-links:not(:empty)) :nth-last-child(2){margin-bottom:0}
 #pesquisadores .researcher-link{border-radius:50%}
 #pesquisadores .bioToggle,#pesquisadores .bioClose{border:0;cursor:pointer;background:#173b5b;color:white;font:inherit;font-weight:650;font-size:.84rem;display:inline-flex;align-items:center;justify-content:center;border-radius:25px;padding:0 14px;min-height:37px}
+#pesquisadores .bioToggle{flex:0 0 100%}
 #pesquisadores .bioToggle:after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;margin:-3px 0 0 10px}
 #pesquisadores .bioToggle[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
 #pesquisadores .bioToggle:hover,#pesquisadores .bioToggle[aria-expanded=true],#pesquisadores .bioClose:hover{background:#952f25}
@@ -2516,13 +2522,14 @@ document.querySelectorAll('#pesquisadores .researcher-photo img').forEach(functi
 })
 </script>
 <script>(()=>{
-const grid=document.querySelector('#pesquisadores .faculty');
-let active,panel;
+const sec=document.getElementById('pesquisadores');
+const grids=sec.querySelectorAll('.researchers-grid');
+let active,panel,activeGrid;
 function place(){
- if(!active)return;
+ if(!active||!activeGrid)return;
  const card=active.closest('.researcher-card');
- const cards=Array.from(grid.querySelectorAll('.researcher-card'));
- const cols=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+ const cards=Array.from(activeGrid.querySelectorAll('.researcher-card'));
+ const cols=getComputedStyle(activeGrid).gridTemplateColumns.trim().split(/\s+/).length;
  const last=cards[Math.min(cards.length,(Math.floor(cards.indexOf(card)/cols)+1)*cols)-1];
  if(last.nextElementSibling!==panel)last.after(panel);
 }
@@ -2531,22 +2538,25 @@ function closeBio(back){
  const old=active;
  old.setAttribute('aria-expanded','false');
  old.closest('.researcher-card').classList.remove('selectedBio');
- panel.hidden=true;active=null;
+ panel.hidden=true;active=null;activeGrid=null;
  if(back){old.focus({preventScroll:true});old.scrollIntoView({block:'center'})}
 }
-grid.querySelectorAll('.bioToggle').forEach(btn=>{
- const pane=document.getElementById(btn.getAttribute('aria-controls'));
- btn.onclick=()=>{
- if(active===btn)return closeBio(true);
- closeBio(false);active=btn;panel=pane;place();
- btn.setAttribute('aria-expanded','true');btn.closest('.researcher-card').classList.add('selectedBio');
- pane.hidden=false;pane.focus({preventScroll:true});
- pane.scrollIntoView({block:'nearest'});
- if(pane.getBoundingClientRect().height>innerHeight-120)pane.scrollIntoView({block:'start'});
- };
- pane.querySelectorAll('button').forEach(el=>el.onclick=()=>closeBio(true));
+grids.forEach(grid=>{
+ grid.querySelectorAll('.bioToggle').forEach(btn=>{
+  const pane=document.getElementById(btn.getAttribute('aria-controls'));
+  if(!pane)return;
+  btn.onclick=()=>{
+   if(active===btn)return closeBio(true);
+   closeBio(false);active=btn;panel=pane;activeGrid=grid;place();
+   btn.setAttribute('aria-expanded','true');btn.closest('.researcher-card').classList.add('selectedBio');
+   pane.hidden=false;pane.focus({preventScroll:true});
+   pane.scrollIntoView({block:'nearest'});
+   if(pane.getBoundingClientRect().height>innerHeight-120)pane.scrollIntoView({block:'start'});
+  };
+  pane.querySelectorAll('button').forEach(el=>el.onclick=()=>closeBio(true));
+ });
+ grid.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)closeBio(true)});
 });
-grid.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)closeBio(true)});
 window.addEventListener('resize',place);
 })();
 </script><script>(()=>{
